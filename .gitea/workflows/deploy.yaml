@@ -31,6 +31,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
+      - name: Generate wrangler.toml
+        uses: nowactions/envsubst@v1
+        with:
+          input: ./wrangler.toml.template
+          output: ./wrangler.toml
+        env:
+          CLOUDFLARE_WORKERS_ROUTE: ${{ vars.CLOUDFLARE_WORKERS_ROUTE }}
+
       - name: Build & Deploy Worker
         uses: cloudflare/wrangler-action@v3
         with:
